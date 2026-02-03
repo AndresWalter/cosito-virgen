@@ -3,6 +3,7 @@ import axios from 'axios';
 import { CloudRain, Sun, Menu, Search, Heart, MapPin, Loader2 } from 'lucide-react';
 import Virgen3D from './Virgen3D';
 import Background from './Background';
+import SideMenu from './SideMenu';
 import clsx from 'clsx';
 
 // --- SERVICIOS API ---
@@ -67,6 +68,7 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState([]);
   const [showResults, setShowResults] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   // Estado para la frase aleatoria
   const [offeringPhrase, setOfferingPhrase] = useState("Dejar Ofrenda");
@@ -168,14 +170,20 @@ export default function App() {
   return (
     <div className="min-h-screen font-sans text-white relative overflow-hidden flex flex-col items-center">
 
+      {/* MENU LATERAL */}
+      <SideMenu isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
+
       <Background weatherCode={weatherData.weatherCode} humidity={weatherData.humidity} />
 
       {/* NAVBAR */}
       <nav className="w-full p-4 flex justify-between items-center max-w-2xl z-20 gap-2">
-        <div className="font-bold text-lg tracking-tighter flex items-center gap-2 text-white drop-shadow-md cursor-default">
-          <Menu className="w-6 h-6 hover:text-purple-300 transition-colors cursor-pointer" />
-          <span className="hidden sm:inline tracking-widest">COSITO DE LA VIRGEN</span>
-          <span className="sm:hidden">VIRGENCITA</span>
+        <div className="font-bold text-lg tracking-tighter flex items-center gap-2 text-white drop-shadow-md">
+          <Menu
+            className="w-6 h-6 hover:text-purple-300 transition-colors cursor-pointer"
+            onClick={() => setMenuOpen(true)}
+          />
+          <span className="hidden sm:inline tracking-widest cursor-default">COSITO DE LA VIRGEN</span>
+          <span className="sm:hidden cursor-default">VIRGENCITA</span>
         </div>
 
         <a
