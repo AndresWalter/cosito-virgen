@@ -183,7 +183,7 @@ export default function App() {
             onClick={() => setMenuOpen(true)}
           />
           <span className="hidden sm:inline tracking-widest cursor-default">COSITO DE LA VIRGEN</span>
-          <span className="sm:hidden cursor-default">VIRGENCITA</span>
+          <span className="sm:hidden cursor-default text-xs font-bold tracking-tight">Cosito de la Virgen</span>
         </div>
 
         <a
