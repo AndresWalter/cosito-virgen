@@ -58,7 +58,7 @@ const OFFERING_PHRASES = [
   "Mantené vivo el souvenir ❤️"
 ];
 
-const MP_LINK = import.meta.env.VITE_MP_LINK || "https://link.mercadopago.com.ar/tu_link";
+const MP_LINK = import.meta.env.VITE_MP_LINK || "https://mpago.la/2FDkP1i";
 
 // --- APP PRINCIPAL ---
 
